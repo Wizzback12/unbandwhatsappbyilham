@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>ILHAM UNBAND</title>
+<link rel="icon" href="https://c.termai.cc/i152/ib7.jpg" />
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1a0a2e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ILHAM UNBAND">
+<link rel="apple-touch-icon" href="https://c.termai.cc/i152/ib7.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg-primary:#0a0618;--bg-secondary:#120d2b;--bg-card:rgba(120,80,255,.05);--text-primary:#e8e0ff;--text-muted:#9a8abf;--glow-purple:#7c3aed;--glow-pink:#a855f7;--border-glow:rgba(124,58,237,.2);--font-ui:'Inter',system-ui,sans-serif;--font-display:'Orbitron',sans-serif}
+html,body{height:100%;background:var(--bg-primary);color:var(--text-primary);font-family:var(--font-ui);overflow:hidden}
+#introOverlay{position:fixed;inset:0;background:#000;display:flex;align-items:center;justify-content:center;z-index:9999;transition:opacity .8s;overflow:hidden}
+#introOverlay.hidden{opacity:0;pointer-events:none}
+#introVideo{position:absolute;width:100vw;height:100vh;object-fit:cover;background:#000}
+#skipBtn{position:fixed;top:20px;right:20px;padding:10px 24px;background:rgba(124,58,237,.25);border:1px solid rgba(124,58,237,.3);border-radius:30px;color:#c4b5e3;font-weight:600;cursor:pointer;backdrop-filter:blur(10px);z-index:10000}
+#namePopup{position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;z-index:9998;padding:20px}
+#namePopup.active{display:flex}
+.popup-box{background:linear-gradient(145deg,#120d2b,#0a0618);border:1px solid var(--border-glow);border-radius:20px;padding:30px 24px;max-width:360px;width:100%;text-align:center;animation:popIn .5s}
+@keyframes popIn{from{transform:scale(.8);opacity:0}to{transform:scale(1);opacity:1}}
+.popup-avatar,.profile-avatar{border-radius:50%;margin:0 auto 12px;border:3px solid var(--glow-purple);overflow:hidden}
+.popup-avatar{width:80px;height:80px}.profile-avatar{width:100px;height:100px}
+.popup-avatar img,.profile-avatar img{width:100%;height:100%;object-fit:cover}
+.popup-title,.profile-name{font-family:var(--font-display);font-weight:700;letter-spacing:1px}
+.popup-sub,.profile-sub{font-size:.8rem;color:var(--text-muted);margin:4px 0 16px}
+.popup-input,.form-input,.form-select{width:100%;padding:14px 16px;background:rgba(255,255,255,.04);border:1px solid var(--border-glow);border-radius:12px;color:var(--text-primary);outline:none;font-family:var(--font-ui)}
+.popup-input{text-align:center}
+.popup-btn,.btn-submit{width:100%;padding:14px;margin-top:14px;background:linear-gradient(135deg,#7c3aed,#a855f7);border:none;border-radius:12px;color:#fff;font-weight:700;cursor:pointer;letter-spacing:1px}
+.popup-skip{display:block;margin:12px auto 0;background:none;border:none;color:var(--text-muted);cursor:pointer}
+#app{display:none;opacity:0;min-height:100vh;padding:20px 16px 30px;overflow-y:auto;transition:.6s}
+#app.visible{display:block;opacity:1}
+.app-content{max-width:420px;margin:0 auto;position:relative;z-index:1}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding-bottom:16px;border-bottom:1px solid rgba(124,58,237,.08)}
+.topbar-brand{font-family:var(--font-display);font-weight:900;font-size:1.2rem;background:linear-gradient(135deg,#7c3aed,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:2px}
+.topbar-version{font-size:.7rem;color:var(--text-muted);background:rgba(124,58,237,.1);padding:4px 12px;border-radius:20px}
+.topbar-right{display:flex;align-items:center;gap:10px}
+.menu-wrapper{position:relative}
+.menu-btn{width:38px;height:38px;border-radius:50%;background:rgba(124,58,237,.1);border:1px solid rgba(124,58,237,.2);color:#e8e0ff;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.menu-dropdown{position:absolute;top:48px;right:0;width:230px;background:linear-gradient(145deg,#1a123d,#120d2b);border:1px solid rgba(124,58,237,.3);border-radius:16px;padding:8px;box-shadow:0 20px 50px rgba(0,0,0,.6);opacity:0;visibility:hidden;transform:translateY(-8px) scale(.97);transition:.25s;z-index:999}
+.menu-dropdown.active{opacity:1;visibility:visible;transform:none}
+.menu-title{font-size:.7rem;color:#9a8abf;text-transform:uppercase;letter-spacing:1px;padding:8px 10px 6px;font-weight:700}
+.menu-item{display:flex;align-items:center;gap:12px;padding:12px 10px;border-radius:12px;color:#e8e0ff;text-decoration:none;font-weight:600}
+.menu-item:hover{background:rgba(124,58,237,.15)}
+.menu-item i{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0}
+.menu-item .fa-telegram{background:#229ED9}
+.menu-item .fa-tiktok{background:#000;border:1px solid rgba(255,255,255,.2)}
+.menu-item small{display:block;color:#9a8abf;font-weight:400;font-size:.75rem}
+.profile-card{background:var(--bg-card);border:1px solid var(--border-glow);border-radius:20px;padding:24px 20px;margin-top:20px;text-align:center}
+.form-group{margin-top:20px}
+.form-label{display:block;font-size:.75rem;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}
+.form-select option{background:var(--bg-secondary)}
+#statusArea{margin-top:14px;font-size:.85rem;color:var(--text-muted);text-align:center;min-height:24px}
+#statusArea.success{color:#a78bfa}#statusArea.error{color:#f87171}
+.footer-text{margin-top:24px;text-align:center;font-size:.7rem;color:var(--text-muted);opacity:.5;letter-spacing:1px}
+</style>
+</head>
+<body>
+
+<div id="introOverlay">
+  <video id="introVideo" playsinline webkit-playsinline>
+    <source src="https://files.catbox.moe/zjnysx.mp4" type="video/mp4">
+  </video>
+  <button id="skipBtn"><i class="fas fa-forward"></i> Skip</button>
+</div>
+
+<div id="namePopup">
+  <div class="popup-box">
+    <div class="popup-avatar"><img src="https://c.termai.cc/i152/ib7.jpg" alt="Ilham"></div>
+    <div class="popup-title">ILHAM UNBAND</div>
+    <div class="popup-sub">Masukkan nama Anda</div>
+    <input type="text" id="userNameInput" class="popup-input" placeholder="Ketik nama Anda..." maxlength="30">
+    <button class="popup-btn" id="nameConfirmBtn"><i class="fas fa-check"></i> Konfirmasi</button>
+    <button class="popup-skip" id="nameSkipBtn">Lewati →</button>
+  </div>
+</div>
+
+<div id="app">
+  <div class="app-content">
+    <header class="topbar">
+      <div class="topbar-brand">ILHAM</div>
+      <div class="topbar-right">
+        <div class="topbar-version">v3.0</div>
+        <div class="menu-wrapper">
+          <button class="menu-btn" id="menuBtn"><i class="fas fa-ellipsis-vertical"></i></button>
+          <div class="menu-dropdown" id="menuDropdown">
+            <div class="menu-title">Hubungi Admin</div>
+            <a class="menu-item" href="https://t.me/ilhamcok" target="_blank">
+              <i class="fab fa-telegram"></i><span>Telegram<small>@ilhamcok</small></span>
+            </a>
+            <a class="menu-item" href="https://tiktok.com/@ilhamplayers" target="_blank">
+              <i class="fab fa-tiktok"></i><span>TikTok<small>@ilhamplayers</small></span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="profile-card">
+      <div class="profile-avatar"><img src="https://c.termai.cc/i152/ib7.jpg" alt="Ilham Unband"></div>
+      <div class="profile-name" id="displayName">Ilham Unband System</div>
+      <div class="profile-sub">WhatsApp Unban Service</div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Nomor WhatsApp</label>
+      <input type="tel" id="nomor" class="form-input" placeholder="+628xxxxxxxxxx" inputmode="tel">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Pilih Opsi Unband</label>
+      <select id="alasan" class="form-select">
+        <option value="">— Pilih Opsi —</option>
+        <option value="permafresh">Perma Fresh</option>
+        <option value="spam">Spam</option>
+        <option value="permanen">Permanen (50% Work)</option>
+      </select>
+    </div>
+
+    <button class="btn-submit" id="sendBtn"><i class="fas fa-paper-plane"></i> Kirim Banding</button>
+    <div id="statusArea"></div>
+    <div class="footer-text">ILHAM UNBAND SYSTEM v3.0</div>
+  </div>
+</div>
+
+<script>
+let userName='ILHAM';
+const introOverlay=document.getElementById('introOverlay'),introVideo=document.getElementById('introVideo'),skipBtn=document.getElementById('skipBtn'),app=document.getElementById('app'),namePopup=document.getElementById('namePopup'),userNameInput=document.getElementById('userNameInput'),displayName=document.getElementById('displayName');
+
+function showApp(){introOverlay.classList.add('hidden');setTimeout(()=>{introOverlay.style.display='none';namePopup.classList.add('active');userNameInput.focus()},800)}
+function setUserName(name){userName=name.trim()||'ILHAM';displayName.textContent=userName+' • Ilham Unband';namePopup.classList.remove('active');setTimeout(()=>app.classList.add('visible'),300)}
+
+document.getElementById('nameConfirmBtn').onclick=()=>setUserName(userNameInput.value);
+document.getElementById('nameSkipBtn').onclick=()=>setUserName('ILHAM');
+userNameInput.addEventListener('keydown',e=>{if(e.key==='Enter')setUserName(userNameInput.value)});
+skipBtn.onclick=()=>{introVideo.pause();showApp()};
+introVideo.addEventListener('ended',showApp);
+setTimeout(()=>{if(!introOverlay.classList.contains('hidden'))showApp()},12000);
+
+introVideo.preload='auto';
+function playVideoWithAudio(){introVideo.volume=1;introVideo.muted=false;introVideo.play().catch(()=>{introVideo.muted=true;introVideo.play().catch(()=>{});document.addEventListener('click',()=>{introVideo.muted=false},{once:true})})}
+introVideo.addEventListener('loadeddata',playVideoWithAudio);
+if(introVideo.readyState>=2)playVideoWithAudio();
+introVideo.onclick=()=>{introVideo.muted=false;introVideo.volume=1};
+
+// MENU TITIK 3
+const menuBtn=document.getElementById('menuBtn'),menuDropdown=document.getElementById('menuDropdown');
+menuBtn.addEventListener('click',e=>{e.stopPropagation();menuDropdown.classList.toggle('active')});
+document.addEventListener('click',e=>{if(!menuDropdown.contains(e.target))menuDropdown.classList.remove('active')});
+
+// KIRIM BANDING
+const sendBtn=document.getElementById('sendBtn'),statusEl=document.getElementById('statusArea'),nomorInput=document.getElementById('nomor'),alasanSelect=document.getElementById('alasan');
+function setStatus(msg,type=''){statusEl.textContent=msg;statusEl.className=type}
+function normalizeNumber(n){n=n.replace(/[^0-9+]/g,'');if(n.startsWith('0'))n='+62'+n.slice(1);if(n.startsWith('62'))n='+'+n;return n}
+
+sendBtn.onclick=()=>{
+  const nomor=normalizeNumber(nomorInput.value.trim());
+  const alasan=alasanSelect.value;
+  if(!nomor||nomor.length<10)return setStatus('Masukkan nomor WhatsApp yang valid','error');
+  if(!alasan)return setStatus('Pilih opsi unband dulu','error');
+  const subject=encodeURIComponent('Permohonan Peninjauan Akun WhatsApp '+nomor);
+  const body=encodeURIComponent(`Halo Tim WhatsApp,\n\nNama saya ${userName}. Saya mohon peninjauan untuk nomor ${nomor} yang tidak dapat digunakan. Saya akan mematuhi Ketentuan Layanan WhatsApp.\n\nTerima kasih.`);
+  window.location.href=`mailto:support@support.whatsapp.com?subject=${subject}&body=${body}`;
+  setStatus('Membuka aplikasi email...','success');
+};
+</script>
+</body>
+</html>
